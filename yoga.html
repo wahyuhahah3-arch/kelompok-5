@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arsitektur Von Neumann</title>
+<style>
+body {
+  margin:0; font-family:Arial, sans-serif; text-align:center;
+  background:#0f1724; color:#e6eef8;
+}
+h1 {margin:20px 0 5px; color:#7dd3fc;}
+p {color:#94a3b8;}
+button {
+  margin-top:20px; padding:10px 20px;
+  border:none; border-radius:8px;
+  background:linear-gradient(135deg,#7dd3fc,#60a5fa);
+  color:#042033; font-weight:600; cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+button:hover {transform:translateY(-3px);box-shadow:0 6px 12px rgba(0,0,0,.4);}
+#diagram {display:none;animation:fadeIn .7s ease forwards;}
+@keyframes fadeIn {from{opacity:0;transform:translateY(15px);}to{opacity:1;transform:translateY(0);}}
+svg {width:90vw; height:70vh;}
+.box {fill:#081226;stroke:#7dd3fc;stroke-width:1.8;}
+.label {fill:#e6f6ff;font-size:14px;font-weight:600;}
+.sub {fill:#94a3b8;font-size:12px;}
+.line {stroke:#7dd3fc;stroke-width:2;opacity:.4;}
+</style>
+</head>
+<body>
+
+<!-- Halaman awal -->
+<div id="intro">
+  <h1>Simulasi Arsitektur Von Neumann</h1>
+  <p>Pelajari hubungan CPU, Memori, dan I/O dalam satu sistem komputer klasik.</p>
+  <button id="start-btn">Mulai</button>
+</div>
+
+<!-- Diagram muncul setelah klik -->
+<div id="diagram">
+  <h1>Arsitektur Von Neumann</h1>
+  <p>Model CPU, Memori, Input, dan Output</p>
+
+  <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+    <!-- Memory -->
+    <rect class="box" x="100" y="80" width="180" height="120" rx="10"/>
+    <text class="label" x="190" y="120" text-anchor="middle">Memory</text>
+    <text class="sub" x="190" y="140" text-anchor="middle">(Data & Instruksi)</text>
+
+    <!-- Control Unit -->
+    <rect class="box" x="340" y="60" width="160" height="80" rx="10"/>
+    <text class="label" x="420" y="100" text-anchor="middle">Control Unit</text>
+
+    <!-- ALU -->
+    <rect class="box" x="340" y="160" width="160" height="80" rx="10"/>
+    <text class="label" x="420" y="200" text-anchor="middle">ALU</text>
+
+    <!-- Input -->
+    <rect class="box" x="180" y="320" width="160" height="80" rx="10"/>
+    <text class="label" x="260" y="360" text-anchor="middle">Input</text>
+    <text class="sub" x="260" y="380" text-anchor="middle">Keyboard / Sensor</text>
+
+    <!-- Output -->
+    <rect class="box" x="440" y="320" width="160" height="80" rx="10"/>
+    <text class="label" x="520" y="360" text-anchor="middle">Output</text>
+    <text class="sub" x="520" y="380" text-anchor="middle">Monitor / Printer</text>
+
+    <!-- Lines -->
+    <line class="line" x1="280" y1="140" x2="340" y2="100"/>
+    <line class="line" x1="280" y1="140" x2="340" y2="200"/>
+    <line class="line" x1="260" y1="320" x2="260" y2="200"/>
+    <line class="line" x1="520" y1="320" x2="520" y2="200"/>
+  </svg>
+
+  <p style="font-size:13px;color:#94a3b8;max-width:700px;margin:10px auto;">
+    Model Von Neumann: program dan data disimpan di memori yang sama. CPU (Control Unit + ALU) berinteraksi dengan Input/Output melalui bus sistem.
+  </p>
+</div>
+
+<script>
+document.getElementById("start-btn").onclick = () => {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("diagram").style.display = "block";
+};
+</script>
+</body>
+</html>
